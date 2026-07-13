@@ -90,5 +90,5 @@ def delete(id):
     return redirect(url_for("index"))
 #自分自身を実行したときにデバッグ
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run()
 
