@@ -1,0 +1,91 @@
+<!doctype html>
+<!-- このファイルはhtml -->
+<html lang="ja">
+  <!-- htmlスタート　このページは日本語 -->
+
+  <head>
+    <!-- 設定 -->
+    <meta charset="UTF-8" />
+    <!-- 文字化け防止　-->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- スマホ対応 -->
+    <title>残金カレンダー</title>
+    <!-- ブラウザのタイトル -->
+
+     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <!-- style.cssを読み込む-->
+  </head>
+  <!-- 設定ここまで -->
+
+
+</body>
+<!--本体-->
+
+    <header>
+        <h1>支出カレンダー</h1>
+    </header>
+    <h2>支出合計</h2>
+    <p>{{ total }} 円</p>
+    <section class="calendar">
+        <h2>今月のカレンダー</h2>
+        <!--カレンダーとなる表を作成-->
+        <table>
+            <!--見出しのセル-->
+            <tr>
+                <th>月</th>
+                <th>火</th>
+                <th>水</th>
+                <th>木</th>
+                <th>金</th>
+                <th>土</th>
+                <th>日</th>
+            </tr><!--ここまで１行-->
+
+            <!--一週間分ずつカレンダーに入力-->
+            
+            {% for week in cal %}
+            <tr>
+                {%for day in week %}
+                <td>
+                    {% if day != 0 %}
+                    <!--<a>はリンクを作成-->
+                    <a href="/add?date={{ year }}-{{ '%02d' % month }}-{{ '%02d' % day }}">
+        {{ day }}
+    </a>
+          <br>
+    {% for expense in expenses %}
+        {% if expense.date == year|string + "-" + "%02d"|format(month) + "-" + "%02d"|format(day) %}
+            {{ expense.memo }}<br>
+            {{ expense.price }}円<br>
+             {% endif %}
+    {% endfor %}
+                    {% endif %}
+                </td>
+                {% endfor %}
+            </tr>
+            {% endfor %}
+        </table>
+
+        <h2>支出一覧</h2>
+
+<table>
+    <tr>
+        <th>日付</th>
+        <th>金額</th>
+        <th>内容</th>
+    </tr>
+
+    {% for expense in expenses %}
+<tr>
+    <td>{{ expense.date }}</td>
+    <td>{{ expense.price }}円</td>
+    <td>{{ expense.memo }}</td>
+    <td>
+        <a href="/delete/{{ expense.id }}">削除</a>
+    </td>
+</tr>
+{% endfor %}
+</table>
+    </section>
+</body>
+</html>
